@@ -2,15 +2,102 @@
 @tailwind components;
 @tailwind utilities;
 
-.bg-grid-pattern {
-  /* 调整大小和颜色让它更像原版 */
-  background-size: 50px 50px;
-  background-image: radial-gradient(circle, #333 1.5px, transparent 1.5px);
-  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+:root {
+  --bg: #f6f4ef;
+  --surface: #ece8df;
+  --card: #faf9f5;
+  --border: #dcd6c9;
+  --border-strong: #c4bcac;
+  --fg: #1e1d1a;
+  --fg-secondary: #434039;
+  --muted: #6c675d;
+  --accent-ref: #346f73;
+  --accent-ref-soft: rgba(52, 111, 115, 0.1);
+  --accent-ghost: #b65738;
+  --accent-ghost-soft: rgba(182, 87, 56, 0.1);
+  --accent-ok: #476e54;
+  --accent-ok-soft: rgba(71, 110, 84, 0.11);
+  --grid-line: rgba(108, 103, 93, 0.085);
 }
 
-html, body {
-  height: 100%;
-  background-color: #050505; /*稍微带一点点灰的黑，不刺眼*/
-  color: #a1a1aa;
+.dark {
+  --bg: #0b0e11;
+  --surface: #11161c;
+  --card: #141a22;
+  --border: #232c37;
+  --border-strong: #354252;
+  --fg: #e8eef4;
+  --fg-secondary: #b7c3d0;
+  --muted: #8291a1;
+  --accent-ref: #22d3ee;
+  --accent-ref-soft: rgba(34, 211, 238, 0.12);
+  --accent-ghost: #f97316;
+  --accent-ghost-soft: rgba(249, 115, 22, 0.12);
+  --accent-ok: #34d399;
+  --accent-ok-soft: rgba(52, 211, 153, 0.12);
+  --grid-line: rgba(255, 255, 255, 0.036);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--fg);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.bg-lab-grid {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+}
+
+.bg-lab-grid-fade {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 55%, transparent 100%);
+}
+
+/* Dieter Rams / precision instrument range slider */
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+  outline: none;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent-ghost);
+  border: 2px solid var(--card);
+  box-shadow: 0 0 0 1px var(--accent-ghost);
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].lab-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent-ghost);
+  border: 2px solid var(--card);
+  box-shadow: 0 0 0 1px var(--accent-ghost);
+  cursor: pointer;
 }
